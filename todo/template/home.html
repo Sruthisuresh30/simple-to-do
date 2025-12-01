@@ -1,0 +1,33 @@
+{% load static %}
+{% load crispy_forms_tags %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>TODO APP</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>📝 ToDo List App</h1>
+
+        <form method="POST" class="task-form">
+            {% csrf_token %}
+            {{ form.task }}
+            <button type="submit" class="btn-add">Add Task</button>
+        </form>
+
+        <ul class="task-list">
+            {% for t in task %}
+            <li>
+                <span>{{ t.task }}</span>
+                <div class="actions">
+                    <a href="/edit/{{ t.id }}/" class="edit">EDIT</a>
+                    <a href="/delete/{{ t.id }}/" class="delete">DELETE</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
